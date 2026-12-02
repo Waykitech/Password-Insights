@@ -1,0 +1,63 @@
+plugin passwordInsights (
+    name: Password Insights
+    staticId: PASSWORD_INSIGHTS
+    type: dynamicAction
+    component {
+        standardAttributes: [
+            forItem
+            affectedElementRequired
+        ]
+    }
+    source {
+        plsqlCode:
+            ```plsql
+            PROCEDURE render (
+                p_dynamic_action IN apex_plugin.t_dynamic_action,
+                p_plugin         IN apex_plugin.t_plugin,
+                p_param          IN apex_plugin.t_dynamic_action_render_param,
+                p_result         IN OUT NOCOPY apex_plugin.t_dynamic_action_render_result
+            )
+            IS
+            BEGIN
+                p_result.function_name := 'passwordInsights.init';
+                p_result.function_param.open_object;
+                p_result.function_param.put('preset', p_dynamic_action.attributes.get_varchar2('preset', 'STRONG'));
+                p_result.function_param.put('minLength', p_dynamic_action.attributes.get_number('min-length', 12));
+                p_result.function_param.put('requireUppercase', p_dynamic_action.attributes.get_boolean('require-uppercase'));
+                p_result.function_param.put('requireLowercase', p_dynamic_action.attributes.get_boolean('require-lowercase'));
+                p_result.function_param.put('requireNumber', p_dynamic_action.attributes.get_boolean('require-number'));
+                p_result.function_param.put('requireSymbol', p_dynamic_action.attributes.get_boolean('require-symbol'));
+                p_result.function_param.put('maxRepeated', p_dynamic_action.attributes.get_number('max-repeated', 0));
+                p_result.function_param.put('showMeter', p_dynamic_action.attributes.get_boolean('show-meter'));
+                p_result.function_param.put('showChecklist', p_dynamic_action.attributes.get_boolean('show-checklist'));
+                p_result.function_param.put('capsLockWarning', p_dynamic_action.attributes.get_boolean('caps-lock-warning'));
+                p_result.function_param.put('confirmItem', p_dynamic_action.attributes.get_varchar2('confirm-item'));
+                p_result.function_param.put('usernameItem', p_dynamic_action.attributes.get_varchar2('username-item'));
+                p_result.function_param.put('checkCommon', p_dynamic_action.attributes.get_boolean('check-common'));
+                p_result.function_param.close_object;
+            END render;
+            ```
+    }
+    callbacks {
+        renderProcedureName: render
+    }
+    advanced {
+        category: miscellaneous
+    }
+    css {
+        fileUrls: #PLUGIN_FILES#password-insights.css
+    }
+    javaScript {
+        fileUrls: #PLUGIN_FILES#password-insights.js
+    }
+    information {
+        version: 1.0.0
+        aboutUrl: https://github.com/Waykitech/Password-Insights
+        helpText:
+            ```
+            Live, client-side feedback for native Password items: strength meter, rules checklist, Caps Lock warning, password confirmation match and a warning when the password contains the username or is a commonly used password. Add it as an action of a Page Load Dynamic Action with Affected Elements set to the Password item. The password never leaves the browser. This is user guidance only: always validate the password on the server as well. Fires the custom event "password-insights-change" on the item with this.data = {score, level, valid, failedRules, matches}.
+
+            Created and maintained by Waykitech. Released under the MIT License. Source code, documentation and issues: https://github.com/Waykitech/Password-Insights. Contact: info@waykitech.com.
+            ```
+    }
+)
