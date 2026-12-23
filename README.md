@@ -97,7 +97,14 @@ node tests/evaluate.test.js
 
 Password Insights is created and maintained by [Waykitech](https://github.com/Waykitech).
 Report bugs and request features through [GitHub issues](https://github.com/Waykitech/Password-Insights/issues).
-For other questions, contact info@waykitech.com.
+
+For other questions, contact us or follow our work:
+
+- Website: [waykitech.com](https://waykitech.com)
+- Email: [info@waykitech.com](mailto:info@waykitech.com)
+- LinkedIn: [Waykitech](https://www.linkedin.com/company/waykitech/)
+- YouTube: [@Waykitech](https://www.youtube.com/@Waykitech)
+- X: [@Waykitech](https://x.com/Waykitech)
 
 ## License
 
